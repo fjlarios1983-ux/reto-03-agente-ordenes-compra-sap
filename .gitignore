@@ -1,0 +1,6 @@
+node_modules/
+out/
+.env
+
+# Fixtures originales entregados (se copian a fixtures/reto-03/)
+/reto-03/
