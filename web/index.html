@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Agente de Órdenes de Compra SAP</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="barra">
+      <div>
+        <h1>Órdenes de Compra SAP</h1>
+        <p class="sub" id="estado-modelo">Conectando…</p>
+      </div>
+      <button type="button" id="nueva-sesion" class="secundario">Nueva sesión</button>
+    </header>
+
+    <main class="chat" id="chat" aria-live="polite">
+      <section class="bienvenida" id="bienvenida">
+        <p>Pídame procesar una solicitud de compra. Leo el paquete, lo valido contra los maestros, armo la OC y la creo en el SAP simulado. Si hay excepciones, le pregunto antes de crear.</p>
+        <div class="atajos" id="atajos"></div>
+      </section>
+    </main>
+
+    <div class="aviso-confirmacion" id="aviso-confirmacion" hidden>
+      <span id="texto-confirmacion">El agente espera su confirmación para crear la OC.</span>
+      <button type="button" id="confirmar" class="primario">Confirmar</button>
+    </div>
+
+    <form class="entrada" id="formulario" autocomplete="off">
+      <textarea id="mensaje" rows="2" maxlength="2000" placeholder="Escriba un mensaje, por ejemplo: Procesa la solicitud sol-001" required></textarea>
+      <button type="submit" id="enviar" class="primario">Enviar</button>
+    </form>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
