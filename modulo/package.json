@@ -1,0 +1,8 @@
+{
+  "name": "modulo-agente-ordenes-compra-sap",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "zod": "^4.0.0"
+  }
+}
