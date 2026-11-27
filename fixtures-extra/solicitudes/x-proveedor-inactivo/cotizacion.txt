@@ -1,0 +1,12 @@
+COTIZACIÓN COT-X-0003
+Fecha: 2026-08-18
+Proveedor: Consultores Ágiles S.A.S.
+NIT: 901.777.888-4
+Cliente: Periferia IT Group S.A.S. - NIT 900.123.456-7
+ÍTEMS
+1. Consultoria agil por jornada | Cantidad: 8 | Precio unitario (IVA incl.): COP 1.000.000 | Subtotal: COP 8.000.000
+Base gravable: COP 6.722.689
+IVA 19%: COP 1.277.311
+TOTAL (IVA incluido): COP 8.000.000
+Validez de la oferta: 30 días
+Condiciones de pago: según acuerdo comercial vigente.

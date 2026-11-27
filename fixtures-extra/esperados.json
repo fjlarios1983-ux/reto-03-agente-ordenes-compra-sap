@@ -1,0 +1,185 @@
+{
+  "x-rc4-subarea": {
+    "descripcion": "RC4: la subarea no pertenece al centro de costo",
+    "validar": {
+      "apta": false,
+      "bloqueos": [
+        "RC4"
+      ],
+      "confirmaciones": []
+    },
+    "crear": "bloqueada"
+  },
+  "x-centro-inexistente": {
+    "descripcion": "RC4: el centro de costo no existe en el maestro (RC2 y RC3 no se pueden evaluar)",
+    "validar": {
+      "apta": false,
+      "bloqueos": [
+        "RC4"
+      ],
+      "confirmaciones": []
+    },
+    "crear": "bloqueada"
+  },
+  "x-rc9-aprobacion-anterior": {
+    "descripcion": "RC9: la aprobacion es anterior a la fecha de la solicitud",
+    "validar": {
+      "apta": true,
+      "bloqueos": [],
+      "confirmaciones": [
+        "RC9"
+      ]
+    },
+    "payload": "ok",
+    "crear": "pendiente"
+  },
+  "x-rc10-total-no-cuadra": {
+    "descripcion": "RC10: cantidad x valor unitario no igual al valor total",
+    "validar": {
+      "apta": false,
+      "bloqueos": [
+        "RC10"
+      ],
+      "confirmaciones": []
+    },
+    "crear": "bloqueada"
+  },
+  "x-rc3-sobre-tope": {
+    "descripcion": "RC3: el valor supera el tope del aprobador (60 M contra tope de 50 M)",
+    "validar": {
+      "apta": false,
+      "bloqueos": [
+        "RC3"
+      ],
+      "confirmaciones": []
+    },
+    "crear": "bloqueada"
+  },
+  "x-proveedor-inactivo": {
+    "descripcion": "RC1: el proveedor existe pero esta inactivo",
+    "validar": {
+      "apta": false,
+      "bloqueos": [
+        "RC1"
+      ],
+      "confirmaciones": []
+    },
+    "crear": "bloqueada"
+  },
+  "x-proveedor-nit-inexistente": {
+    "descripcion": "RC1: con NIT informado se busca por NIT, aunque el nombre exista",
+    "validar": {
+      "apta": false,
+      "bloqueos": [
+        "RC1"
+      ],
+      "confirmaciones": []
+    },
+    "crear": "bloqueada"
+  },
+  "x-proveedor-por-nombre": {
+    "descripcion": "RC1 por nombre normalizado (sin NIT) y derivados del maestro",
+    "validar": {
+      "apta": true,
+      "bloqueos": [],
+      "confirmaciones": [],
+      "derivados": [
+        "codigo_sap",
+        "proveedor_nit"
+      ]
+    },
+    "payload": "ok",
+    "crear": "creada"
+  },
+  "x-sin-aprobacion": {
+    "descripcion": "RC2: no hay correo de aprobacion",
+    "faltantes": [
+      "aprobacion.json"
+    ],
+    "validar": {
+      "apta": false,
+      "bloqueos": [
+        "RC2"
+      ],
+      "confirmaciones": []
+    },
+    "crear": "bloqueada"
+  },
+  "x-aprobacion-negada": {
+    "descripcion": "RC2: la aprobacion dice 'No aprobado'",
+    "validar": {
+      "apta": false,
+      "bloqueos": [
+        "RC2"
+      ],
+      "confirmaciones": []
+    },
+    "crear": "bloqueada"
+  },
+  "x-aprobacion-desaprobada": {
+    "descripcion": "RC2: la aprobacion dice 'Desaprobado' (no debe contar como Aprobado)",
+    "validar": {
+      "apta": false,
+      "bloqueos": [
+        "RC2"
+      ],
+      "confirmaciones": []
+    },
+    "crear": "bloqueada"
+  },
+  "x-aprobador-otro-centro": {
+    "descripcion": "RC2: el aprobador existe en otro centro (CC-3030) pero no en el de la solicitud, sin exceder tope",
+    "validar": {
+      "apta": false,
+      "bloqueos": [
+        "RC2"
+      ],
+      "confirmaciones": []
+    },
+    "crear": "bloqueada"
+  },
+  "x-sin-cotizacion": {
+    "descripcion": "RC5: no hay cotizacion en el paquete",
+    "faltantes": [
+      "cotizacion.txt"
+    ],
+    "validar": {
+      "apta": true,
+      "bloqueos": [],
+      "confirmaciones": [
+        "RC5"
+      ]
+    },
+    "payload": "ok",
+    "crear": "pendiente"
+  },
+  "x-moneda-no-soportada": {
+    "descripcion": "El payload solo admite COP o USD",
+    "validar": {
+      "apta": true,
+      "bloqueos": [],
+      "confirmaciones": []
+    },
+    "payload": {
+      "error": "Moneda no soportada"
+    }
+  },
+  "x-solicitud-malformada": {
+    "descripcion": "HU-6: solicitud.json con JSON malformado",
+    "leer": {
+      "error": "malformado"
+    }
+  },
+  "x-monto-no-numerico": {
+    "descripcion": "HU-6: valor_total no numerico",
+    "leer": {
+      "error": "Monto no numérico"
+    }
+  },
+  "x-valor-cero": {
+    "descripcion": "HU-6: valor_total igual a cero (no se puede calcular la diferencia porcentual)",
+    "validar": {
+      "error": "mayor que cero"
+    }
+  }
+}
