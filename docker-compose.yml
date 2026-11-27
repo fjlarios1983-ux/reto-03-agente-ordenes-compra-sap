@@ -1,0 +1,13 @@
+# Levanta front y backend: docker compose up
+# Las variables se leen de .env (copie .env.example). La clave nunca se copia a la imagen.
+services:
+  agente:
+    build: .
+    ports:
+      - "${PORT:-3000}:${PORT:-3000}"
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      PORT: "${PORT:-3000}"
+    restart: unless-stopped

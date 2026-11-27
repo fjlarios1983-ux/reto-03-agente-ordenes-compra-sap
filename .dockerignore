@@ -1,0 +1,14 @@
+node_modules
+out
+.env
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+*.log
+
+# Fixtures originales entregados (se usan las copias de fixtures/)
+reto-03
+
+# Modulo generado
+modulo
